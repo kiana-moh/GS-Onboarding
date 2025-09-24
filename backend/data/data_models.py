@@ -32,8 +32,16 @@ class MainCommand(BaseSQLModel, table=True):
         In either of these cases return self. Otherwise raise a ValueError.
         The format of the comma seperated values is "data1,data2" so no spaces between data and the commas.
         """
+        if ((self.params == None) and (self.format == None)):
+            return self
+        
+        elif (self.params is not None and self.format is not None):
+            if len(self.params.split(",")) == len(self.format.split(",")):
+                return self
+        
+        raise ValueError ("params and format must both be None or have the same number of comma-separated values")
+        
         # TODO: (Member) Implement this method
-        return self
 
 
 class Command(BaseSQLModel, table=True):
